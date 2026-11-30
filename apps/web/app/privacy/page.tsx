@@ -51,6 +51,12 @@ export default function PrivacyPage() {
             time of day). Search engines, link previews and an address that could hold something you typed are never counted. The counts are kept by Upstash,
             which sees only a page&rsquo;s address and the date, and they are public on <a href="/most-read">Most read pages</a>.
           </li>
+          <li>
+            &ldquo;Count me in&rdquo; on the promises page adds one to the number of people who have asked for a council&rsquo;s promises to be tracked. No email
+            or name is asked for. So that one connection counts once a day, a scrambled key made from your connection&rsquo;s address, the date and the council
+            is kept by Upstash for one day and then deleted; the address itself is never stored and cannot be read back from the key. Your browser remembers that you
+            pressed it, on your device only. The totals are public at <a href="/council-requests.json">/council-requests.json</a>.
+          </li>
           <li>The bill calculator and the balance-it tool run in your browser. Your band, discounts and choices are never sent to us.</li>
           <li>
             The postcode boxes send your postcode to our own server, which asks postcodes.io, a free service using official data, and passes back only your council and ward. Your postcode is never kept or logged, and postcodes.io never

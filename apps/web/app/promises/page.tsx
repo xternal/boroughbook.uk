@@ -8,6 +8,7 @@ import { PageShell } from "@/components/PageShell";
 import { PromisesIndex } from "@/components/PromisesIndex";
 import { buildModel } from "@/lib/model";
 import { cameFrom } from "@/lib/cameFrom";
+import { AskToTrack } from "@/components/AskToTrack";
 import { filtersFromQuery } from "@/lib/promiseFilters";
 import { feedAlternate } from "@/lib/rss";
 import { partiesOf, topicsOf } from "@/lib/topics";
@@ -52,9 +53,12 @@ export default async function PromisesPage({ searchParams }: Props) {
     <PageShell m={m} updated={promisesUpdated(m.promises)}>
       <div className="hero">
         {from ? (
-          <p className="came-from">
-            Promises are tracked only in Hammersmith &amp; Fulham so far. <a href={from.href}>&larr; Back to {from.name}</a>
-          </p>
+          <div className="came-from">
+            <p>
+              Promises are tracked only in Hammersmith &amp; Fulham so far. <a href={from.href}>&larr; Back to {from.name}</a>
+            </p>
+            {from.council ? <AskToTrack slug={from.council} name={from.name} /> : null}
+          </div>
         ) : null}
         <h1>Promises</h1>
         <p className="lede">
