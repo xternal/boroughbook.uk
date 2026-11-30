@@ -7,6 +7,7 @@ import { Num } from "@/components/Num";
 import { PageShell } from "@/components/PageShell";
 import { PromisesIndex } from "@/components/PromisesIndex";
 import { buildModel } from "@/lib/model";
+import { cameFrom } from "@/lib/cameFrom";
 import { filtersFromQuery } from "@/lib/promiseFilters";
 import { feedAlternate } from "@/lib/rss";
 import { partiesOf, topicsOf } from "@/lib/topics";
@@ -39,7 +40,10 @@ export const metadata: Metadata = {
 
 export default async function PromisesPage({ searchParams }: Props) {
   const m = buildModel();
-  const initial = filtersFromQuery(m.promises, await searchParams);
+  const query = await searchParams;
+  const initial = filtersFromQuery(m.promises, query);
+  // Sent here by another council's menu: say plainly whose promises these are, and offer the way back.
+  const from = cameFrom(query.from);
   const groups = sides(m.promises);
   const used = STATUS_ORDER.filter((s) => m.promises.some((p) => p.status === s));
   const fromManifestos = m.promises.filter((p) => p.venue === "manifesto").length;
@@ -47,6 +51,11 @@ export default async function PromisesPage({ searchParams }: Props) {
   return (
     <PageShell m={m} updated={promisesUpdated(m.promises)}>
       <div className="hero">
+        {from ? (
+          <p className="came-from">
+            Promises are tracked only in Hammersmith &amp; Fulham so far. <a href={from.href}>&larr; Back to {from.name}</a>
+          </p>
+        ) : null}
         <h1>Promises</h1>
         <p className="lede">
           What each party has promised {m.place.short}, in its 2026 manifesto and since, quoted word for word, and where each pledge stands now. Every party is held to the
