@@ -325,6 +325,11 @@ describe("Promises in every menu", () => {
     const from = renderToStaticMarkup(await PromisesPage({ searchParams: Promise.resolve({ from: "swindon" }) }));
     expect(from).toContain("Promises are tracked only in Hammersmith &amp; Fulham so far.");
     expect(from).toContain('<a href="/swindon">← Back to Swindon</a>');
+    expect(from).toContain("Count me in for Swindon");
+    // The decoder is not a council: the way back, but nothing to ask for.
+    const decoder = renderToStaticMarkup(await PromisesPage({ searchParams: Promise.resolve({ from: "council-tax" }) }));
+    expect(decoder).toContain("Back to the council tax decoder");
+    expect(decoder).not.toContain("Count me in");
     // Only known pages: an unknown or missing ?from= adds nothing.
     for (const q of [{}, { from: "nowhere" }, { from: "javascript:alert(1)" }]) {
       expect(renderToStaticMarkup(await PromisesPage({ searchParams: Promise.resolve(q) }))).not.toContain("came-from");
