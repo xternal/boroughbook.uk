@@ -377,6 +377,25 @@
     flex: 1;
     min-width: 0;
   }
+  /* On /promises, reached from another council's menu: whose promises these are, and the way back. */
+  .came-from {
+    margin: 0 0 14px;
+    padding: 10px 14px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--sunk);
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.5;
+  }
+  .came-from a {
+    /* A 44px tap target without making the box taller. */
+    display: inline-block;
+    padding: 11px 0;
+    margin: -7px 0;
+    font-weight: 500;
+    white-space: nowrap;
+  }
   nav.sections::-webkit-scrollbar {
     display: none;
   }

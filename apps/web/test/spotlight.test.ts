@@ -294,7 +294,8 @@ describe("the promises page", () => {
 
 describe("Promises in every menu", () => {
   const menu = (html: string) => html.slice(html.indexOf('<nav class="sections"'), html.indexOf("</nav>"));
-  const promisesItem = '<a href="/promises" data-section="promises">Promises<span class="sr-only"> in Hammersmith &amp; Fulham</span></a>';
+  const promisesItem = (from: string) =>
+    `<a href="/promises?from=${from}" data-section="promises"><span aria-hidden="true">H&amp;F promises</span><span class="sr-only">Promises in Hammersmith &amp; Fulham</span></a>`;
 
   it("is in Hammersmith & Fulham's menu", () => {
     expect(menu(renderToStaticMarkup(createElement(TopBar, { place: "Hammersmith & Fulham", year: "2026/27" })))).toContain('<a href="/promises" data-section="promises">Promises</a>');
@@ -307,7 +308,7 @@ describe("Promises in every menu", () => {
       const html = renderToStaticMarkup(await BoroughPage({ params: Promise.resolve({ borough }) }));
       const nav = menu(html);
       expect(nav, borough).toContain(`href="/${borough}#bill"`);
-      expect(nav, borough).toMatch(new RegExp(`${promisesItem.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}$`));
+      expect(nav, borough).toMatch(new RegExp(`${promisesItem(borough).replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}$`));
       // Not highlighted: the reader is not on the promises page.
       expect(nav, borough).not.toMatch(/aria-current="[^"]*"[^>]*>Promises/);
     }
@@ -315,6 +316,18 @@ describe("Promises in every menu", () => {
 
   it("is in the council tax decoder's menu", () => {
     const html = renderToStaticMarkup(createElement(TopBar, { place: "England", year: "2026/27", borough: { base: "/council-tax", items: DECODER_NAV } }));
-    expect(menu(html)).toContain(promisesItem);
+    expect(menu(html)).toContain(promisesItem("council-tax"));
+  });
+
+  it("says on /promises whose promises they are, with the way back, when another council's menu sent the reader", async () => {
+    const { default: PromisesPage } = await import("@/app/promises/page");
+    router.path = "/promises";
+    const from = renderToStaticMarkup(await PromisesPage({ searchParams: Promise.resolve({ from: "swindon" }) }));
+    expect(from).toContain("Promises are tracked only in Hammersmith &amp; Fulham so far.");
+    expect(from).toContain('<a href="/swindon">← Back to Swindon</a>');
+    // Only known pages: an unknown or missing ?from= adds nothing.
+    for (const q of [{}, { from: "nowhere" }, { from: "javascript:alert(1)" }]) {
+      expect(renderToStaticMarkup(await PromisesPage({ searchParams: Promise.resolve(q) }))).not.toContain("came-from");
+    }
   });
 });
