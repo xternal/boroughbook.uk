@@ -1158,7 +1158,7 @@
     }
    ],
    "replies": [],
-   "editor_check_required": true
+   "editor_check_required": false
   },
   {
    "id": "con-2026-asb-reporting-app",
@@ -1187,7 +1187,7 @@
     }
    ],
    "replies": [],
-   "editor_check_required": true
+   "editor_check_required": false
   },
   {
    "id": "con-2026-cctv-estates",
@@ -1216,7 +1216,7 @@
     }
    ],
    "replies": [],
-   "editor_check_required": true
+   "editor_check_required": false
   },
   {
    "id": "con-2026-cctv-monitoring",
@@ -1245,7 +1245,7 @@
     }
    ],
    "replies": [],
-   "editor_check_required": true
+   "editor_check_required": false
   },
   {
    "id": "con-2026-developments",
@@ -1508,7 +1508,7 @@
     }
    ],
    "replies": [],
-   "editor_check_required": true
+   "editor_check_required": false
   },
   {
    "id": "con-2026-safer-street-design",
@@ -1537,7 +1537,7 @@
     }
    ],
    "replies": [],
-   "editor_check_required": true
+   "editor_check_required": false
   },
   {
    "id": "con-2026-service-standards",
@@ -1935,7 +1935,7 @@
     }
    ],
    "replies": [],
-   "editor_check_required": true
+   "editor_check_required": false
   },
   {
    "id": "lab-2026-ev-charging",
@@ -1964,7 +1964,7 @@
     }
    ],
    "replies": [],
-   "editor_check_required": true
+   "editor_check_required": false
   },
   {
    "id": "lab-2026-gangs-unit",
@@ -1993,7 +1993,7 @@
     }
    ],
    "replies": [],
-   "editor_check_required": true
+   "editor_check_required": false
   },
   {
    "id": "lab-2026-green-investment",
@@ -2259,7 +2259,7 @@
     }
    ],
    "replies": [],
-   "editor_check_required": true
+   "editor_check_required": false
   },
   {
    "id": "lab-2026-school-streets",
@@ -2288,7 +2288,7 @@
     }
    ],
    "replies": [],
-   "editor_check_required": true
+   "editor_check_required": false
   },
   {
    "id": "lab-2026-vawg-strategy",
@@ -2317,7 +2317,7 @@
     }
    ],
    "replies": [],
-   "editor_check_required": true
+   "editor_check_required": false
   }
  ],
  "decision_links": [
