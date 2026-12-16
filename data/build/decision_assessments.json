@@ -261,9 +261,29 @@
    "by": "claude-opus-5-5",
    "links": 0
   },
+  "mg-73765": {
+   "on": "2026-12-16",
+   "by": "claude-opus-5-5",
+   "links": 0
+  },
+  "mg-73766": {
+   "on": "2026-12-16",
+   "by": "claude-opus-5-5",
+   "links": 0
+  },
+  "mg-73792": {
+   "on": "2026-12-16",
+   "by": "claude-opus-5-5",
+   "links": 0
+  },
   "mg-73806": {
    "on": "2026-10-08",
    "by": "Claude (backfill, read by hand in a session)",
+   "links": 0
+  },
+  "mg-73897": {
+   "on": "2026-12-16",
+   "by": "claude-opus-5-5",
    "links": 0
   },
   "mg-73948": {
@@ -318,6 +338,16 @@
   },
   "mg-74100": {
    "on": "2026-11-17",
+   "by": "claude-opus-5-5",
+   "links": 0
+  },
+  "mg-74109": {
+   "on": "2026-12-16",
+   "by": "claude-opus-5-5",
+   "links": 0
+  },
+  "mg-74234": {
+   "on": "2026-12-16",
    "by": "claude-opus-5-5",
    "links": 0
   }
