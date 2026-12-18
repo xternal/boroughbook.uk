@@ -289,7 +289,7 @@
   },
   {
    "file": "data/manual/budget_timetable_2027-28.csv",
-   "sha256": "a66334623a0e3cfb4b35d9767ba53cb9fba3e6ba8eff20e88c5803a8382b8668"
+   "sha256": "20d512ace618007370385c91ddde55e40eb774571016a77262f4d0807c2fdc92"
   },
   {
    "file": "data/manual/capital_2026-30.csv",
@@ -407,12 +407,12 @@
  "outputs": [
   {
    "file": "data/build/hf_2026-27.json",
-   "sha256": "ec2bf02b230a27aa416a45b1684475a1f382cd7551c36ebeaaf1b92036587451"
+   "sha256": "3839271a93a6ab9410a3e40f65b8c5898a8ad579e7362a76ca5323bf57437b0d"
   }
  ],
  "quality_counts": {
-  "approx": 9,
+  "approx": 10,
   "modelled": 5,
-  "sourced": 70
+  "sourced": 69
  }
 }
