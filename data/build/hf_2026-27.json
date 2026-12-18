@@ -5,7 +5,7 @@
   "council_code": "E09000013",
   "year": "2026-27",
   "note": "Built by etl/build.py from government returns. Values marked test or approx are carried over from data/seed until the council's budget report is extracted into data/manual/.",
-  "vintage": "2026-10-10",
+  "vintage": "2026-12-17",
   "sources": [
    {
     "id": "ctr_2026-27",
@@ -221,7 +221,7 @@
     "url": "https://www.gov.uk/government/statistics/local-authority-revenue-expenditure-and-financing-england-2024-to-2025-individual-local-authority-data-outturn",
     "licence": "OGL-UK-3.0",
     "asset_url": "https://assets.publishing.service.gov.uk/media/6a2aca48a3674dfd3eb50749/RS_LA_Data_2024-25_data_by_LA.ods",
-    "sha256": "cfbf78c41ced0c8a03165edcbf024199180b782113c6a7acb7b2e74d1d8c290c"
+    "sha256": "6de887ee456816e8f35b76199e5ef265ddbc8989ad59f6c4c701038d4e09a52f"
    },
    {
     "id": "ro5_2024-25",
@@ -230,7 +230,7 @@
     "url": "https://www.gov.uk/government/statistics/local-authority-revenue-expenditure-and-financing-england-2024-to-2025-individual-local-authority-data-outturn",
     "licence": "OGL-UK-3.0",
     "asset_url": "https://assets.publishing.service.gov.uk/media/6a291b72db0592d809052b7b/RO5_LA_Data_2024-25_data_by_LA.ods",
-    "sha256": "d1605afab6d58c1c925355e4094934d7ad91610eeca31d711c951e3ee4c2d1ba"
+    "sha256": "edbae4cadb4d29e6a1949452ad188f519c0ca7d6230170efe162ecdce5cd122f"
    },
    {
     "id": "gla_md3472_2026-27",
@@ -561,6 +561,14 @@
     "title": "Hammersmith & Fulham Council, calendar of meetings, February and March 2027 (its statutory notice of meetings)",
     "publisher": "London Borough of Hammersmith & Fulham",
     "url": "https://democracy.lbhf.gov.uk/mgCalendarMonthView.aspx?M=2&DD=2027&CID=0&OT=&C=-1&MR=0&DI=0&ME=0"
+   },
+   {
+    "id": "lgfs_2027-28_provisional",
+    "title": "Provisional Local Government Finance Settlement 2027 to 2028 (17 December 2026)",
+    "publisher": "Ministry of Housing, Communities and Local Government",
+    "url": "https://www.gov.uk/government/collections/provisional-local-government-finance-settlement-2027-to-2028",
+    "published_on": "2026-12-17",
+    "licence": "OGL-UK-3.0"
    },
    {
     "id": "borough_ledger_method",
@@ -1839,9 +1847,11 @@
     },
     {
      "id": "settlement",
-     "start": "2026-12",
+     "start": "2026-12-17",
      "label": "The government announces each council's funding for 2027/28",
-     "proposed": false
+     "proposed": false,
+     "note": "The government published its provisional funding settlement for 2027/28 on 17 December 2026. The final settlement follows early in 2027.",
+     "note_url": "https://www.gov.uk/government/collections/provisional-local-government-finance-settlement-2027-to-2028"
     },
     {
      "id": "cabinet_budget",
@@ -1860,7 +1870,7 @@
      "note_url": "https://democracy.lbhf.gov.uk/mgCalendarMonthView.aspx?M=2&DD=2027&CID=0&OT=&C=-1&MR=0&DI=0&ME=0"
     }
    ],
-   "quality": "sourced",
+   "quality": "approx",
    "source_id": "cabinet_mtfs_2026-10-12",
    "method_note": "Cabinet 12 October 2026, General Fund Medium Term Financial Plan 2027/28 to 2030/31, Table 11 (PDF page 19) and paragraph 6.4 (page 16)."
   }
