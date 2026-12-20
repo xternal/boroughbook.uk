@@ -2,10 +2,13 @@
 Run: python3 -m unittest discover -s etl/tests -t ."""
 from __future__ import annotations
 
+import io
 import sys
 import unittest
+from contextlib import redirect_stdout
 from datetime import date, datetime, timezone
 from pathlib import Path
+from typing import List
 
 ROOT = Path(__file__).resolve().parent.parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
@@ -116,6 +119,69 @@ class StartTest(unittest.TestCase):
         for command in ("scripts/pledge_finder.py due", "scripts/pledge_finder.py start --scheduled", "scripts/pledge_finder.py start --by-hand"):
             self.assertIn(command, doc)
         self.assertNotIn("gh pr list", doc)  # the old check keyed on any "New pledges" pull request
+
+
+def card(card_id: str, recorded: List[str], flag: bool) -> str:
+    """A card in the shape of content/promises/*.yaml, with one version per recorded_on date."""
+    versions = "".join(f'  - text: "We will do it."\n    recorded_on: "{r}"\n    page: 5\n' for r in recorded)
+    return (
+        f'id: "{card_id}"\nactor:\n  kind: "party"\n  id: "labour"\nmade_on: "2026-03-16"\nversions:\n{versions}'
+        f'status: "promised"\nevents:\n  - date: "2026-03-16"\n    type: "promised"\nreplies: []\n'
+        f"editor_check_required: {'true' if flag else 'false'}\n"
+    )
+
+
+class AwaitingTest(unittest.TestCase):
+    """Merged pledge-finder cards still awaiting the editor's check (November 2026 backtest: 12 cards, the oldest from
+    27 October, still read "Awaiting editor check" on 1 December)."""
+
+    TODAY = date(2026, 12, 1)
+
+    def test_fourteen_days_or_more_with_the_flag_set(self) -> None:
+        cards = {
+            "a.yaml": card("thirteen", ["2026-11-18"], True),
+            "b.yaml": card("fourteen", ["2026-11-17"], True),
+            "c.yaml": card("thirty", ["2026-11-01"], True),
+            "d.yaml": card("thirty-checked", ["2026-11-01"], False),
+            "e.yaml": card("fourteen-checked", ["2026-11-17"], False),
+        }
+        self.assertEqual(P.awaiting(cards, self.TODAY), [("thirty", 30), ("fourteen", 14)])
+
+    def test_newest_version_counts(self) -> None:
+        reworded = card("reworded", ["2026-10-27", "2026-11-20"], True)
+        self.assertEqual(P.read_card(reworded), ("reworded", True, date(2026, 11, 20)))
+        self.assertEqual(P.awaiting({"r.yaml": reworded}, self.TODAY), [])
+
+    def test_none_awaiting(self) -> None:
+        self.assertEqual(P.awaiting({"d.yaml": card("checked", ["2026-10-01"], False)}, self.TODAY), [])
+
+    def test_exit_code_and_the_error_line(self) -> None:
+        out = io.StringIO()
+        with redirect_stdout(out):
+            code = P.main(["awaiting", "--today", "2026-10-01"])  # before any card was recorded
+        self.assertEqual(code, 0, out.getvalue())
+        with redirect_stdout(io.StringIO()) as out:
+            code = P.main(["awaiting", "--today", "2027-12-01"])  # every card still flagged is a year old by then
+        flagged = [P.read_card(p.read_text())[0] for p in P.PROMISES.glob("*.yaml") if P.read_card(p.read_text())[1]]
+        self.assertEqual(code, 1 if flagged else 0)
+        text = out.getvalue()
+        self.assertNotIn("\u00b7", text)  # CLAUDE.md: no middle dots
+        if flagged:
+            # job_failed.py takes the first line that reads like an error as the issue's headline: it names every card.
+            sys.path.insert(0, str(ROOT / "scripts"))
+            import job_failed as J
+
+            log = "##[endgroup]\n" + text + "##[error]Process completed with exit code 1.\n"
+            headline, _ = J.error_excerpt(log)
+            self.assertTrue(headline.startswith("Error: "), headline)
+            for card_id in flagged:
+                self.assertIn(card_id, headline)
+
+    def test_the_watch_runs_it(self) -> None:
+        workflow = (ROOT / ".github" / "workflows" / "pledge-finder-watch.yml").read_text()
+        self.assertIn("run: python3 scripts/pledge_finder.py awaiting", workflow)
+        self.assertIn("content/promises", workflow)  # the sparse checkout must include the cards
+        self.assertIn("scripts/pledge_finder.py awaiting", (ROOT / "docs" / "PLEDGE_FINDER.md").read_text())
 
 
 if __name__ == "__main__":
