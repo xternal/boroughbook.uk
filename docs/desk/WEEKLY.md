@@ -21,7 +21,7 @@ It does three things: new pledges (the pledge finder, every other week), a check
 The coordinator gives you the main checkout's path. Never work in it: other sessions may have work there.
 
 ```bash
-export PATH="$HOME/.nvm/versions/node/v22.22.0/bin:$PATH"
+export PATH="$(ls -d "$HOME"/.nvm/versions/node/v22.* | sort -V | tail -1)/bin:$PATH"   # newest installed Node 22
 git -C <main checkout> fetch origin --prune
 git -C <main checkout> worktree remove --force ../borough-ledger-desk-run   # only if a leftover one exists
 git -C <main checkout> worktree add --detach ../borough-ledger-desk-run origin/main
