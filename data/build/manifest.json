@@ -119,12 +119,12 @@
   {
    "id": "rs_2024-25",
    "file": "RS_LA_Data_2024-25_data_by_LA.ods",
-   "sha256": "cfbf78c41ced0c8a03165edcbf024199180b782113c6a7acb7b2e74d1d8c290c"
+   "sha256": "6de887ee456816e8f35b76199e5ef265ddbc8989ad59f6c4c701038d4e09a52f"
   },
   {
    "id": "ro5_2024-25",
    "file": "RO5_LA_Data_2024-25_data_by_LA.ods",
-   "sha256": "d1605afab6d58c1c925355e4094934d7ad91610eeca31d711c951e3ee4c2d1ba"
+   "sha256": "edbae4cadb4d29e6a1949452ad188f519c0ca7d6230170efe162ecdce5cd122f"
   },
   {
    "id": "gla_md3472_2026-27",
@@ -289,7 +289,7 @@
   },
   {
    "file": "data/manual/budget_timetable_2027-28.csv",
-   "sha256": "a66334623a0e3cfb4b35d9767ba53cb9fba3e6ba8eff20e88c5803a8382b8668"
+   "sha256": "1b8be5c2cfe4e0e0c56b15f7e58f7c95fb879790c58b22a15f50bb06dfd3345f"
   },
   {
    "file": "data/manual/capital_2026-30.csv",
@@ -407,7 +407,7 @@
  "outputs": [
   {
    "file": "data/build/hf_2026-27.json",
-   "sha256": "2708b361664bcdc329f940aceb9921950a58bf3395e22aa1963788bc93084609"
+   "sha256": "ff323970e8eb1069f3b9e7395084f90ed9de1a912824d56f09212403981a9655"
   }
  ],
  "quality_counts": {

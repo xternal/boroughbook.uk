@@ -329,7 +329,7 @@
    "licence": "OGL-UK-3.0",
    "asset_url": "https://assets.publishing.service.gov.uk/media/6a2aca48a3674dfd3eb50749/RS_LA_Data_2024-25_data_by_LA.ods",
    "file": "RS_LA_Data_2024-25_data_by_LA.ods",
-   "sha256": "cfbf78c41ced0c8a03165edcbf024199180b782113c6a7acb7b2e74d1d8c290c",
+   "sha256": "6de887ee456816e8f35b76199e5ef265ddbc8989ad59f6c4c701038d4e09a52f",
    "extract": {
     "kind": "outturn",
     "sheet": "RS_LA_Data_202425",
@@ -345,7 +345,7 @@
    "licence": "OGL-UK-3.0",
    "asset_url": "https://assets.publishing.service.gov.uk/media/6a291b72db0592d809052b7b/RO5_LA_Data_2024-25_data_by_LA.ods",
    "file": "RO5_LA_Data_2024-25_data_by_LA.ods",
-   "sha256": "d1605afab6d58c1c925355e4094934d7ad91610eeca31d711c951e3ee4c2d1ba",
+   "sha256": "edbae4cadb4d29e6a1949452ad188f519c0ca7d6230170efe162ecdce5cd122f",
    "extract": {
     "kind": "outturn_detail",
     "sheet": "RO5_LA_Data_202425"
@@ -795,6 +795,15 @@
    "url": "https://democracy.lbhf.gov.uk/mgCalendarMonthView.aspx?M=2&DD=2027&CID=0&OT=&C=-1&MR=0&DI=0&ME=0",
    "manual": true,
    "note": "Read in a browser on 11 October 2026. February 2027: Cabinet on 8 February, Full Council on 24 February. March 2027: Cabinet on 8 March, no Full Council. The report to Cabinet of 12 October 2026 (Table 11) proposes 15 February and 1 March for the budget meetings."
+  },
+  {
+   "id": "lgfs_2027-28_provisional",
+   "title": "Provisional Local Government Finance Settlement 2027 to 2028 (17 December 2026)",
+   "publisher": "Ministry of Housing, Communities and Local Government",
+   "url": "https://www.gov.uk/government/collections/provisional-local-government-finance-settlement-2027-to-2028",
+   "published_on": "2026-12-17",
+   "licence": "OGL-UK-3.0",
+   "note": "Read on 18 December 2026. GOV.UK collection first published 17 December 2026 at 15:19 GMT, with a consultation on the provisional settlement. Its draft Referendums Relating to Council Tax Increases (Principles) (England) Report 2027 to 2028 puts Hammersmith and Fulham, with City of London, Kensington and Chelsea, Wandsworth, Westminster and Windsor and Maidenhead, in its own category (Annex A, paragraphs 2(i) and 11, pages 5 and 7): a rise is excessive if it is at least 5% of the 2026-27 amount plus £150. Not yet used for any figure; the final report is laid with the final settlement in early 2027."
   }
  ]
 }
