@@ -136,7 +136,7 @@
     "url": "https://www.gov.uk/government/statistics/local-authority-revenue-expenditure-and-financing-england-2024-to-2025-individual-local-authority-data-outturn",
     "licence": "OGL-UK-3.0",
     "asset_url": "https://assets.publishing.service.gov.uk/media/6a2aca48a3674dfd3eb50749/RS_LA_Data_2024-25_data_by_LA.ods",
-    "sha256": "cfbf78c41ced0c8a03165edcbf024199180b782113c6a7acb7b2e74d1d8c290c"
+    "sha256": "6de887ee456816e8f35b76199e5ef265ddbc8989ad59f6c4c701038d4e09a52f"
    },
    {
     "id": "ro5_2024-25",
@@ -145,7 +145,7 @@
     "url": "https://www.gov.uk/government/statistics/local-authority-revenue-expenditure-and-financing-england-2024-to-2025-individual-local-authority-data-outturn",
     "licence": "OGL-UK-3.0",
     "asset_url": "https://assets.publishing.service.gov.uk/media/6a291b72db0592d809052b7b/RO5_LA_Data_2024-25_data_by_LA.ods",
-    "sha256": "d1605afab6d58c1c925355e4094934d7ad91610eeca31d711c951e3ee4c2d1ba"
+    "sha256": "edbae4cadb4d29e6a1949452ad188f519c0ca7d6230170efe162ecdce5cd122f"
    }
   ]
  },
