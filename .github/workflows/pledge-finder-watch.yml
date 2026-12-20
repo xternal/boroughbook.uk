@@ -7,6 +7,9 @@ name: Pledge finder watch
 # this asks the same question the desk asks (`pledge_finder.py due`). "run" on a Tuesday means Sunday's run was due and
 # opened no pull request, so this job fails and report-failure opens or updates the job-failed issue. A run that found
 # nothing new with the backlog empty also opens no pull request (section 5); the issue then says so and needs no fix.
+# The awaiting job, independent of check, fails when cards merged by pledge-finder pull requests have waited 14 days or
+# more for the editor's check (`pledge_finder.py awaiting`): a merged pull request tells the editor nothing, and the
+# cards of 27 October, 8 and 22 November 2026 still awaited it on 1 December (AI Journalist backtest of November 2026).
 on:
   schedule:
     - cron: "0 9 * * 2" # 09:00 UTC on Tuesdays: 10:00 BST in summer, 09:00 GMT in winter
@@ -35,9 +38,20 @@ jobs:
             exit 1
           fi
 
+  awaiting:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            scripts
+            content/promises
+      - name: Check that no card has awaited the editor's check for 14 days or more
+        run: python3 scripts/pledge_finder.py awaiting
+
   # The same report as the scheduled AI workflows (scripts/job_failed.py, daily-decisions.yml).
   report-failure:
-    needs: [check]
+    needs: [check, awaiting]
     if: ${{ failure() }}
     runs-on: ubuntu-24.04
     permissions:

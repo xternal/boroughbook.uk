@@ -6,6 +6,8 @@
                                                           the pull request's title and the first line of its body
     python3 scripts/pledge_finder.py start --by-hand      the same for a person's "run anyway", outside the schedule
     python3 scripts/pledge_finder.py due --today 2026-10-26     as on another day; start takes --today and --dry-run too
+    python3 scripts/pledge_finder.py awaiting             cards still marked editor_check_required: true whose newest
+                                                          version was recorded 14 or more days ago; exits 1 if any
 
 The schedule is keyed on the last *scheduled* run only. Each run's pull request says in its first line which kind of run
 opened it (the marker `start` prints). A run by hand still counts for where the next run looks back to, but never moves
@@ -25,7 +27,8 @@ import subprocess
 import sys
 from dataclasses import dataclass
 from datetime import date, datetime, timedelta, timezone
-from typing import Dict, Iterable, List, Optional, Set
+from pathlib import Path
+from typing import Dict, Iterable, List, Optional, Set, Tuple
 
 REPO = "xternal/boroughbook.uk"
 TITLE_PREFIX = "New pledges, "
@@ -35,6 +38,8 @@ LOOK_BACK_DAYS = 21  # how far the first run ever looked back
 # scheduled run. It stands in for the last scheduled run until a scheduled run's pull request is newer.
 SCHEDULE_STARTED = datetime(2026, 10, 14, 6, 52, 37, tzinfo=timezone.utc)
 SCHEDULED, BY_HAND = "scheduled", "by-hand"
+AWAITING_AFTER_DAYS = 14  # a card still waiting for the editor's check two weeks after it was recorded is reported
+PROMISES = Path(__file__).resolve().parent.parent / "content" / "promises"
 _MARK = re.compile(r"<!--\s*pledge-finder-run:\s*(scheduled|by-hand)\s*-->")
 
 
@@ -146,6 +151,37 @@ def fetch_prs(repo: str = REPO, max_pages: int = 20) -> List[PullRequest]:
     return out
 
 
+def _value(line: str) -> str:
+    return line.split(":", 1)[1].strip().strip('"\'')
+
+
+def read_card(text: str) -> Tuple[str, bool, Optional[date]]:
+    """A card's id, its editor_check_required flag and its newest version's recorded_on, from the YAML's own lines
+    (the standard library only, so no YAML parser: these three fields are plain scalars in every card)."""
+    card_id, flag, recorded, in_versions = "", False, [], False
+    for line in text.splitlines():
+        if line and not line[0].isspace() and not line.startswith("#"):
+            in_versions = line.startswith("versions:")
+            if line.startswith("id:"):
+                card_id = _value(line)
+            elif line.startswith("editor_check_required:"):
+                flag = _value(line).lower() == "true"
+        elif in_versions and line.strip().lstrip("- ").startswith("recorded_on:"):
+            recorded.append(date.fromisoformat(_value(line.strip().lstrip("- "))))
+    return card_id, flag, max(recorded) if recorded else None
+
+
+def awaiting(cards: Dict[str, str], today: date, after_days: int = AWAITING_AFTER_DAYS) -> List[Tuple[str, int]]:
+    """Cards (file name to text) still awaiting the editor's check after_days or more days after their newest version
+    was recorded, oldest first: (id, days waiting). A merged pull request does not tell the editor they still wait."""
+    out = []
+    for name, text in sorted(cards.items()):
+        card_id, flag, recorded = read_card(text)
+        if flag and recorded is not None and (today - recorded).days >= after_days:
+            out.append((card_id or name, (today - recorded).days))
+    return sorted(out, key=lambda c: (-c[1], c[0]))
+
+
 def _git(*args: str) -> str:
     return subprocess.run(["git", *args], check=True, capture_output=True, text=True).stdout
 
@@ -176,7 +212,22 @@ def main(argv: List[str]) -> int:
     g.add_argument("--by-hand", action="store_const", const=BY_HAND, dest="kind")
     s.add_argument("--today", type=date.fromisoformat)
     s.add_argument("--dry-run", action="store_true")
+    a = sub.add_parser("awaiting", help="cards awaiting the editor's check for 14 or more days; exits 1 if any")
+    a.add_argument("--today", type=date.fromisoformat)
     args = ap.parse_args(argv)
+    if args.cmd == "awaiting":
+        today = args.today or london_today()
+        cards = {p.name: p.read_text(encoding="utf-8") for p in sorted(PROMISES.glob("*.yaml"))}
+        found = awaiting(cards, today)
+        for card_id, days in found:
+            print(f"{card_id}: {days} days awaiting the editor's check")
+        if not found:
+            print(f"No card has awaited the editor's check for {AWAITING_AFTER_DAYS} days or more.")
+            return 0
+        ids = ", ".join(c for c, _ in found)
+        print(f"Error: {len(found)} cards have awaited the editor's check for {AWAITING_AFTER_DAYS} days or more: {ids}. "
+              "Read each card against its source, then set editor_check_required: false in a pull request (docs/PROMISE_STANDARD.md).")
+        return 1
     if args.cmd == "due":
         now = datetime.now(timezone.utc) if args.today is None else datetime(args.today.year, args.today.month, args.today.day, 8, tzinfo=timezone.utc)
         print("\n".join(decide(fetch_prs(), now).lines()))
