@@ -114,6 +114,14 @@ export function computeBalance(input: BalanceInput, scenario: Scenario): Balance
 }
 
 /** Council element next year for a given bill, after the chosen rise. */
+/** The referendum threshold as one percentage of this year's own Band D. A limit of "x% plus £y" (H&F from 2027/28)
+ *  becomes x + y / Band D × 100; a plain percentage stays as it is; no limit stays null. */
+export function referendumThresholdPct(limit: { threshold_pct: number | null; plus_gbp?: number | undefined }, bandDNow: number): number | null {
+  if (limit.threshold_pct === null) return null;
+  if (limit.plus_gbp === undefined) return limit.threshold_pct;
+  return limit.threshold_pct + (limit.plus_gbp / bandDNow) * 100;
+}
+
 export function nextYearCouncil(currentCouncil: number, ctRisePct: number): number {
   return currentCouncil * (1 + ctRisePct / 100);
 }

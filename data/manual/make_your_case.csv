@@ -4,7 +4,7 @@ adult_care,2,government,"The government sets most of the council's money, and ho
 adult_care,3,council,"The council chooses the prices it pays care homes and home care agencies, how much goes on helping people stay at home, and whether to charge for care, which the law allows but does not require.",care_act_2014_s14,,yes
 adult_care,4,council,"Hammersmith & Fulham has not charged for care at home since April 2015; its own report says it is the only council in England not to.",lbhf_free_home_care_2024-10-17,page 1,yes
 council_tax,1,law,"Raising council tax by more than the government's limit needs a local referendum.",lgfa1992_s52zb,,yes
-council_tax,2,government,"For 2027/28 and 2028/29 the government has said it will set no limit for Hammersmith & Fulham and five other councils with low council tax, so no referendum would be needed.",lgfs_2026-27_response,,yes
+council_tax,2,government,"Under the government's draft rules for 2027/28, Hammersmith & Fulham and five other councils with low council tax can raise their own Band D by 5% plus £150 without a local referendum: about £200 here. The rules become final when the House of Commons approves them.",ct_referendum_2027-28_draft,"Annex A paragraph 11, page 7",yes
 council_tax,3,council,"Cabinet proposes the rise and Full Council sets it, with the budget.",cabinet_mtfs_2026-10-12,page 19,yes
 budget,1,law,"The council must set a budget that balances: what it spends is paid for by council tax, grants and other income, or reserves.",lgfa1992_s31a,,yes
 budget,2,government,"The government sets most of the council's money, and how far council tax can rise.",lgfs_2026-27_response,,yes

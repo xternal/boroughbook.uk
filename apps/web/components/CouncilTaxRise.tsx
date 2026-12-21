@@ -22,6 +22,28 @@ export function when(start: string, end?: string): string {
   return `${formatDay(start).replace(/ \d{4}$/, "")} to ${one(end)}`;
 }
 
+/** What the referendum rule means for next year's options, in plain words; null when the limit is not "x% plus £y". */
+export function referendumWords(m: PageModel): { allowed: string; options: string; draft: string } | null {
+  const rule = m.balance.referendumRule;
+  const ct = m.ctOptions;
+  if (!rule || !m.balance.referendumLimit) return null;
+  const gbp = (v: number) => `£${v.toLocaleString("en-GB", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+  const limit = m.balance.referendumLimit.value;
+  const over = ct ? ct.options.filter((o) => o.pct >= limit - 1e-9).length : 0;
+  const n = ct?.options.length ?? 0;
+  const options =
+    !ct || over === 0
+      ? ""
+      : over === n
+        ? `${n === 3 ? "All three" : `All ${n}`} of the council's options go further, so as the draft stands each would need a local referendum.`
+        : `${over} of the council's ${n} options go further and would need a local referendum.`;
+  return {
+    allowed: `${rule.draft ? "Under the government's draft rules" : "Under the government's rules"} for ${m.place.nextYearLabel}, Hammersmith & Fulham and five other councils with low council tax (Westminster, Kensington and Chelsea, Wandsworth, the City of London and Windsor and Maidenhead) can raise their own Band D by ${rule.basePct.value}% plus ${gbp(rule.plusGbp.value)} without a local referendum: ${gbp(rule.maxRiseGbp.value)} here, about ${limit.toFixed(1)}%.`,
+    options,
+    draft: rule.draft ? "The rules become final when the House of Commons approves them, with the final funding settlement." : "",
+  };
+}
+
 /** Plain-words questions and answers, from the same figures as the page; also the page's FAQ structured data. */
 export function riseQA(m: PageModel): { q: string; a: string }[] {
   const ct = m.ctOptions!;
@@ -44,7 +66,10 @@ export function riseQA(m: PageModel): { q: string; a: string }[] {
     },
     {
       q: "Why is this happening?",
-      a: `${ct.funding ? `The government's funding for the council falls from £${ct.funding.from.value}m in ${ct.funding.fromLabel} to £${ct.funding.to.value}m in ${ct.funding.toLabel}, under a new way of sharing money between councils that moves it away from central London. ` : ""}With rising costs, the council forecasts a gap of ${ct.gap2030 ? `£${ct.gap2030.gap.value}m by ${ct.gap2030.label}` : "tens of millions of pounds"}. The government has given Hammersmith & Fulham and five other councils with low council tax (Westminster, Kensington and Chelsea, Wandsworth, the City of London and Windsor and Maidenhead) the power to raise it by any amount for two years without a local referendum.`,
+      a: `${ct.funding ? `The government's funding for the council falls from £${ct.funding.from.value}m in ${ct.funding.fromLabel} to £${ct.funding.to.value}m in ${ct.funding.toLabel}, under a new way of sharing money between councils that moves it away from central London. ` : ""}With rising costs, the council forecasts a gap of ${ct.gap2030 ? `£${ct.gap2030.gap.value}m by ${ct.gap2030.label}` : "tens of millions of pounds"}. ${(() => {
+        const r = referendumWords(m);
+        return r ? [r.allowed, r.options, r.draft].filter(Boolean).join(" ") : "";
+      })()}`.trimEnd(),
     },
     {
       q: "When will it be decided?",
@@ -63,6 +88,8 @@ export function riseQA(m: PageModel): { q: string; a: string }[] {
 
 export function CouncilTaxRise({ m, band, path }: { m: PageModel; band: Band; path: string }) {
   const ct = m.ctOptions!;
+  const ref = referendumWords(m);
+  const rule = m.balance.referendumRule;
   const top = ct.options[ct.options.length - 1]!;
   const qa = riseQA(m);
   const taxCase = councilTaxCase(m);
@@ -136,8 +163,16 @@ export function CouncilTaxRise({ m, band, path }: { m: PageModel; band: Band; pa
               and <Num f={ct.gap2030.gap} fmt="m1" /> by {ct.gap2030.label}
             </>
           ) : null}
-          . The government has given Hammersmith &amp; Fulham and five other councils with low council tax the power to raise it by any amount for two years without
-          a local referendum.
+          .
+          {ref && rule && m.balance.referendumLimit ? (
+            <>
+              {" "}
+              {rule.draft ? "Under the government\u2019s draft rules" : "Under the government\u2019s rules"} for {m.place.nextYearLabel}, Hammersmith &amp; Fulham and
+              five other councils with low council tax can raise their own Band D by <Num f={rule.basePct} fmt="pct0" /> plus{" "}
+              <Num f={rule.plusGbp} fmt="gbp2" /> without a local referendum: <Num f={rule.maxRiseGbp} fmt="gbp2" /> here, about{" "}
+              <Num f={m.balance.referendumLimit} fmt="pct1" />. {ref.options} {ref.draft}
+            </>
+          ) : null}
         </p>
         <p>
           Each option leaves a different amount still to find by {ct.gap2030?.label ?? "2030/31"}:{" "}

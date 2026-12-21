@@ -29,6 +29,12 @@
    "url": "https://www.legislation.gov.uk/ukpga/2014/23/section/9"
   },
   {
+   "id": "ct_referendum_2027-28_draft",
+   "title": "The Referendums Relating to Council Tax Increases (Principles) (England) Report 2027/28: draft",
+   "publisher": "Ministry of Housing, Communities and Local Government",
+   "url": "https://assets.publishing.service.gov.uk/media/6b2148f5963d6bb841d0c80e/Referendums_Relating_to_Council_Tax_Increases__Principles___England__Report_2027_to_2028_draft.pdf"
+  },
+  {
    "id": "epa_1990_s45",
    "title": "Environmental Protection Act 1990, section 45: collection of controlled waste",
    "publisher": "legislation.gov.uk",
@@ -176,11 +182,11 @@
    },
    {
     "who": "government",
-    "text": "For 2027/28 and 2028/29 the government has said it will set no limit for Hammersmith & Fulham and five other councils with low council tax, so no referendum would be needed.",
+    "text": "Under the government's draft rules for 2027/28, Hammersmith & Fulham and five other councils with low council tax can raise their own Band D by 5% plus £150 without a local referendum: about £200 here. The rules become final when the House of Commons approves them.",
     "source_ids": [
-     "lgfs_2026-27_response"
+     "ct_referendum_2027-28_draft"
     ],
-    "where": "",
+    "where": "Annex A paragraph 11, page 7",
     "quality": "sourced"
    },
    {
