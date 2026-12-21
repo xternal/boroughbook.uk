@@ -26,8 +26,13 @@ describe("page model", () => {
     expect(m.balance.gap.quality).toBe("sourced");
     expect(m.balance.gap.value).toBe(31.4);
     expect(m.balance.ctAssumed?.value).toBe(4.99);
-    expect(m.balance.referendumLimit).toBeNull();
-    expect(m.balance.referendumNote?.text).toMatch(/Hammersmith and Fulham/);
+    // H&F's draft 2027/28 limit: 5% of £1,009.00 plus £150.00, a rise of £200.45 (about 19.9%); a draft, so approx.
+    expect(m.balance.referendumLimit?.value).toBeCloseTo((200.45 / 1009) * 100, 9);
+    expect(m.balance.referendumLimit?.quality).toBe("approx");
+    expect(m.balance.referendumNote).toBeNull();
+    expect(m.balance.referendumRule?.maxRiseGbp.value).toBeCloseTo(200.45, 9);
+    expect(m.balance.referendumRule?.maxBandD.value).toBeCloseTo(1209.45, 9);
+    expect(m.balance.referendumRule?.draft).toBe(true);
     expect(m.referendumLimitNow.quality).toBe("sourced");
     expect(m.referendumLimitNow.value).toBe(5);
   });

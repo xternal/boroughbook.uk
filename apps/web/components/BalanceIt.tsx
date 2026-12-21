@@ -101,6 +101,14 @@ export function BalanceIt({ balance, bill, rules, place, makeCase, view, pledge 
               </>
             )}
             {balance.referendumNote ? <span title={balance.referendumNote.text}> No referendum limit for {place.short} in {place.nextYearLabel}.</span> : null}
+            {balance.referendumRule && balance.referendumLimit ? (
+              <span>
+                {" "}
+                {balance.referendumRule.draft ? "Draft referendum limit" : "Referendum limit"} for {place.nextYearLabel}:{" "}
+                <Num f={balance.referendumRule.basePct} fmt="pct0" /> plus <Num f={balance.referendumRule.plusGbp} fmt="gbp0" /> at Band D, about{" "}
+                <Num f={balance.referendumLimit} fmt="pct1" />.
+              </span>
+            ) : null}
           </>
         );
       }
@@ -385,7 +393,8 @@ function Flags({
       c: "bad",
       body: (
         <>
-          A {formatLever("%", ctRise, false)} rise reaches the <Num f={balance.referendumLimit} fmt="pct0" /> referendum threshold. The council would
+          A {formatLever("%", ctRise, false)} rise reaches the <Num f={balance.referendumLimit} fmt={balance.referendumRule ? "pct1" : "pct0"} />{" "}
+          {balance.referendumRule?.draft ? "draft " : ""}referendum threshold. The council would
           have to hold a local referendum.
         </>
       ),

@@ -128,6 +128,15 @@
     "url": "https://www.gov.uk/government/consultations/provisional-local-government-finance-settlement-2026-to-2027/outcome/provisional-local-government-finance-settlement-2026-2027-to-2028-2029-consultation-summary-of-responses",
     "page": "Section 3, summary of final proposals: council tax",
     "licence": "OGL-UK-3.0"
+   },
+   {
+    "id": "ct_referendum_2027-28_draft",
+    "title": "The Referendums Relating to Council Tax Increases (Principles) (England) Report 2027/28: draft",
+    "publisher": "Ministry of Housing, Communities and Local Government",
+    "url": "https://assets.publishing.service.gov.uk/media/6b2148f5963d6bb841d0c80e/Referendums_Relating_to_Council_Tax_Increases__Principles___England__Report_2027_to_2028_draft.pdf",
+    "page": "Annex A paragraph 2(i) (page 5) names Hammersmith & Fulham; paragraph 11 (page 7) sets its principle",
+    "licence": "OGL-UK-3.0",
+    "sha256": "75c6d23f45d11316abdb9f9547d7bab311f6bd0f7550fd3bd53799891ed1c6da"
    }
   ]
  },
@@ -193,15 +202,16 @@
    "note": "A rise of 5% or more is excessive and needs a referendum, so councils in this category stop at 4.99%."
   },
   "2027-28": {
-   "threshold_pct": null,
-   "excessive_if": "none",
-   "core": null,
-   "adult_social_care": null,
-   "applies_to": "Hammersmith and Fulham, one of six low council tax authorities named by government",
+   "threshold_pct": 5,
+   "plus_gbp": 150,
+   "excessive_if": "at_or_above",
+   "core": 3,
+   "adult_social_care": 2,
+   "applies_to": "The six low council tax authorities in Annex A paragraph 2(i): City of London, Hammersmith and Fulham, Kensington and Chelsea, Wandsworth, Westminster, and Windsor and Maidenhead",
    "quality": "approx",
-   "source_id": "lgfs_2026-27_response",
-   "note": "Government confirmed its intention not to set referendum principles for 2027-28 and 2028-29 for City of London, Hammersmith and Fulham, Kensington and Chelsea, Wandsworth, Westminster and Windsor and Maidenhead.",
-   "todo": "TODO(source): approx until the 2027-28 referendum principles report is laid, which makes it law"
+   "source_id": "ct_referendum_2027-28_draft",
+   "note": "A rise equal to or greater than 5% of the 2026-27 Band D (3% general, 2% adult social care) plus £150.00 is excessive and needs a referendum.",
+   "todo": "TODO(source): draft until the House of Commons approves the 2027-28 report with the final settlement, early in 2027"
   }
  },
  "instalments": {

@@ -68,12 +68,15 @@ export const Rules = z.object({
     z.object({
       /** A rise at or above this percentage is excessive and needs a local referendum. Null: no limit set for this council. */
       threshold_pct: z.number().positive().nullable(),
+      /** A fixed amount on top of the percentage, in pounds of Band D: the rise is excessive at threshold_pct of last year's Band D plus this. */
+      plus_gbp: z.number().positive().optional(),
       excessive_if: z.enum(["at_or_above", "none"]),
       core: z.number().nullable(),
       adult_social_care: z.number().nullable(),
       applies_to: z.string(),
       ...provenance,
-    }).refine((r) => (r.threshold_pct === null) === (r.excessive_if === "none"), "a referendum threshold is null exactly when no limit is set"),
+    }).refine((r) => (r.threshold_pct === null) === (r.excessive_if === "none"), "a referendum threshold is null exactly when no limit is set")
+      .refine((r) => r.plus_gbp === undefined || r.threshold_pct !== null, "a fixed amount needs a percentage to add it to"),
   ),
   instalments: z.object({
     options: z.array(z.number().int().positive()).min(1),

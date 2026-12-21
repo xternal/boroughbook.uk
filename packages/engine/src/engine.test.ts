@@ -18,6 +18,7 @@ import {
   nextFinancialYear,
   perBandDHome,
   ratesBill,
+  referendumThresholdPct,
   splitPence,
   type BalanceInput,
   type Scenario,
@@ -33,7 +34,7 @@ const live: BalanceInput = {
   levers: C.next_year.levers,
   toggles: C.next_year.toggles,
   reserves: { general_m: C.next_year.reserves.general.m, minimum_safe_m: C.next_year.reserves.minimum_safe.m },
-  referendumThresholdPct: R.referendum_limit_pct[C.next_year.year]!.threshold_pct,
+  referendumThresholdPct: referendumThresholdPct(R.referendum_limit_pct[C.next_year.year]!, C.bill.band_d_council),
   toleranceM: TOL,
 };
 /** Frozen fixture, for the engine's arithmetic. */
@@ -249,10 +250,20 @@ describe("balance it: flags", () => {
     expect(computeBalance(small, scenario({ reserves: 10 })).flags.belowSafeMinimum).toBe(true);
   });
 
-  it("raises no referendum flag when government sets no limit (H&F, 2027/28)", () => {
-    expect(live.referendumThresholdPct).toBeNull();
-    expect(computeBalance(live, { levers: { ct_rise: 9.99 }, toggles: {} }).flags.referendum).toBe(false);
+  it("raises no referendum flag when government sets no limit", () => {
     expect(computeBalance({ ...input, referendumThresholdPct: null }, scenario({ ct_rise: 8 })).flags.referendum).toBe(false);
+    expect(referendumThresholdPct({ threshold_pct: null }, 1009)).toBeNull();
+  });
+
+  it("turns H&F's draft 2027/28 limit, 5% plus £150 at Band D, into one percentage", () => {
+    expect(R.referendum_limit_pct[C.next_year.year]).toMatchObject({ threshold_pct: 5, plus_gbp: 150, core: 3, adult_social_care: 2, quality: "approx" });
+    expect(C.bill.band_d_council).toBe(1009);
+    // £1,009.00 × 5% = £50.45, plus £150.00 = £200.45: about 19.87% of £1,009.00.
+    expect(live.referendumThresholdPct).toBeCloseTo((200.45 / 1009) * 100, 9);
+    expect(referendumThresholdPct({ threshold_pct: 5 }, 1009)).toBe(5);
+    expect(computeBalance(live, { levers: { ct_rise: 9.99 }, toggles: {} }).flags.referendum).toBe(false);
+    expect(computeBalance({ ...input, referendumThresholdPct: live.referendumThresholdPct }, scenario({ ct_rise: 19.8 })).flags.referendum).toBe(false);
+    expect(computeBalance({ ...input, referendumThresholdPct: live.referendumThresholdPct }, scenario({ ct_rise: 19.9 })).flags.referendum).toBe(true);
   });
 
   it("a lever with an assumed value closes only the difference from it", () => {

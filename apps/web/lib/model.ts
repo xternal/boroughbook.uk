@@ -20,7 +20,7 @@ import {
   type Source,
   type Toggle,
 } from "@borough-ledger/schema";
-import { buildWaterfall, checkBudget, displayYear, nextFinancialYear, type BalanceInput } from "@borough-ledger/engine";
+import { buildWaterfall, checkBudget, displayYear, nextFinancialYear, referendumThresholdPct, type BalanceInput } from "@borough-ledger/engine";
 import { latestQuarter, PAY } from "./payments";
 
 /** Everything the page renders, as serialisable data. Built once per render on the server. */
@@ -182,6 +182,9 @@ export interface PageModel {
     referendumLimit: Figure | null;
     /** Why there is no limit, when there is none. */
     referendumNote: { text: string; f: Figure } | null;
+    /** A limit set as a percentage plus a fixed amount (H&F from 2027/28): its parts, the largest rise allowed at Band D
+     *  without a referendum, and whether the rule is still a draft. Null when the limit is a plain percentage or there is none. */
+    referendumRule: { basePct: Figure; plusGbp: Figure; maxRiseGbp: Figure; maxBandD: Figure; draft: boolean } | null;
     /** The council tax rise the gap forecast already assumes, if any. */
     ctAssumed: Figure | null;
     /** The council's later forecast, shown beside the one the tool uses until its basis is checked. */
@@ -427,6 +430,23 @@ export function buildModel(): PageModel {
   const limit = R.referendum_limit_pct[ny.year];
   const limitNow = R.referendum_limit_pct[C.meta.year];
   if (!limit || !limitNow) throw new Error(`no referendum limit for ${ny.year} or ${C.meta.year}`);
+  /* A limit of "x% plus £y" turns into one percentage of this year's own Band D (the relevant basic amount). */
+  const bandDNow = of(C.bill, C.bill.band_d_council);
+  const referendumRule = (() => {
+    if (limit.threshold_pct === null || limit.plus_gbp === undefined) return null;
+    const basePct = of(limit, limit.threshold_pct);
+    const plusGbp = of(limit, limit.plus_gbp);
+    const maxRiseGbp = derive((bandDNow.value * limit.threshold_pct) / 100 + limit.plus_gbp, basePct, plusGbp, bandDNow);
+    return {
+      basePct,
+      plusGbp,
+      maxRiseGbp,
+      maxBandD: derive(bandDNow.value + maxRiseGbp.value, maxRiseGbp, bandDNow),
+      pct: derive(referendumThresholdPct(limit, bandDNow.value)!, maxRiseGbp, bandDNow),
+      draft: limit.quality !== "sourced",
+    };
+  })();
+  const thresholdNext = referendumRule ? referendumRule.pct.value : limit.threshold_pct;
   const gap = of(ny, ny.gap_m);
   const reservesGeneral = of(ny.reserves.general, ny.reserves.general.m);
   const reservesMin = of(ny.reserves.minimum_safe, ny.reserves.minimum_safe.m);
@@ -483,7 +503,7 @@ export function buildModel(): PageModel {
         levers: ny.levers,
         toggles: ny.toggles,
         reserves: { general_m: ny.reserves.general.m, minimum_safe_m: ny.reserves.minimum_safe.m },
-        referendumThresholdPct: limit.threshold_pct,
+        referendumThresholdPct: thresholdNext,
         toleranceM: tol,
       },
       levers: ny.levers,
@@ -492,8 +512,9 @@ export function buildModel(): PageModel {
       gap,
       reservesGeneral,
       reservesMin,
-      referendumLimit: limit.threshold_pct === null ? null : of(limit, limit.threshold_pct),
+      referendumLimit: referendumRule ? referendumRule.pct : limit.threshold_pct === null ? null : of(limit, limit.threshold_pct),
       referendumNote: limit.threshold_pct === null ? { text: limit.note ?? "", f: of(limit, 0) } : null,
+      referendumRule: referendumRule ? { basePct: referendumRule.basePct, plusGbp: referendumRule.plusGbp, maxRiseGbp: referendumRule.maxRiseGbp, maxBandD: referendumRule.maxBandD, draft: referendumRule.draft } : null,
       strip: (() => {
         const years = [ny.year, nextFinancialYear(ny.year), nextFinancialYear(nextFinancialYear(ny.year))];
         return years.map((y) => {
