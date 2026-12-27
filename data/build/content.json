@@ -1452,6 +1452,35 @@
    "editor_check_required": false
   },
   {
+   "id": "con-2026-parking-charges",
+   "actor": {
+    "kind": "party",
+    "id": "conservative"
+   },
+   "made_on": "2026-03-16",
+   "venue": "manifesto",
+   "area": "Streets, waste and transport",
+   "versions": [
+    {
+     "text": "We will reverse the Labour administration’s increases to parking charges.",
+     "recorded_on": "2026-12-27",
+     "source_url": "https://www.hfconservatives.org.uk/sites/www.hfconservatives.org.uk/files/2026-03/Conservative%20Manifesto%20-%20LBHF%202026.pdf",
+     "page": 7
+    }
+   ],
+   "status": "not_in_power",
+   "deadline": null,
+   "events": [
+    {
+     "date": "2026-03-16",
+     "type": "promised",
+     "text": "In the 2026 Conservative manifesto, page 7; not one of its key commitments"
+    }
+   ],
+   "replies": [],
+   "editor_check_required": true
+  },
+  {
    "id": "con-2026-parking-permit",
    "actor": {
     "kind": "party",
@@ -1625,6 +1654,35 @@
    ],
    "replies": [],
    "editor_check_required": false
+  },
+  {
+   "id": "con-2026-shoplifting-taskforce",
+   "actor": {
+    "kind": "party",
+    "id": "conservative"
+   },
+   "made_on": "2026-03-16",
+   "venue": "manifesto",
+   "area": "Community safety",
+   "versions": [
+    {
+     "text": "We will tackle retail crime through a shoplifting taskforce, working with the regular police, our businesses, BIDs and LETs.",
+     "recorded_on": "2026-12-27",
+     "source_url": "https://www.hfconservatives.org.uk/sites/www.hfconservatives.org.uk/files/2026-03/Conservative%20Manifesto%20-%20LBHF%202026.pdf",
+     "page": 6
+    }
+   ],
+   "status": "not_in_power",
+   "deadline": null,
+   "events": [
+    {
+     "date": "2026-03-16",
+     "type": "promised",
+     "text": "In the 2026 Conservative manifesto, page 6; not one of its key commitments"
+    }
+   ],
+   "replies": [],
+   "editor_check_required": true
   },
   {
    "id": "con-2026-short-term-lets",
@@ -1965,6 +2023,35 @@
    ],
    "replies": [],
    "editor_check_required": false
+  },
+  {
+   "id": "lab-2026-council-homes-protected",
+   "actor": {
+    "kind": "party",
+    "id": "labour"
+   },
+   "made_on": "2026-05-01",
+   "venue": "manifesto",
+   "area": "Housing and homelessness",
+   "versions": [
+    {
+     "text": "Always protect our council homes from sale, maintain and retrofit existing stock, and ensure every tenant has a named housing officer as their first point of contact.",
+     "recorded_on": "2026-12-27",
+     "source_url": "https://hflabour.com/wp-content/uploads/2026/05/HF-manifesto-EXEC.pdf",
+     "page": 6
+    }
+   ],
+   "status": "promised",
+   "deadline": null,
+   "events": [
+    {
+     "date": "2026-05-01",
+     "type": "promised",
+     "text": "In the 2026 Labour manifesto, page 6; not one of its headline pledges"
+    }
+   ],
+   "replies": [],
+   "editor_check_required": true
   },
   {
    "id": "lab-2026-council-tax-support",
@@ -2405,6 +2492,35 @@
    ],
    "replies": [],
    "editor_check_required": false
+  },
+  {
+   "id": "lab-2026-selective-licensing",
+   "actor": {
+    "kind": "party",
+    "id": "labour"
+   },
+   "made_on": "2026-05-01",
+   "venue": "manifesto",
+   "area": "Housing and homelessness",
+   "versions": [
+    {
+     "text": "Expand selective licensing across all wards, increase enforcement against rogue landlords, and implement the Renters’ Rights Act in full, so every private tenant in H&F knows their rights and can enforce them.",
+     "recorded_on": "2026-12-27",
+     "source_url": "https://hflabour.com/wp-content/uploads/2026/05/HF-manifesto-EXEC.pdf",
+     "page": 6
+    }
+   ],
+   "status": "promised",
+   "deadline": null,
+   "events": [
+    {
+     "date": "2026-05-01",
+     "type": "promised",
+     "text": "In the 2026 Labour manifesto, page 6; not one of its headline pledges"
+    }
+   ],
+   "replies": [],
+   "editor_check_required": true
   },
   {
    "id": "lab-2026-vawg-strategy",
