@@ -1,6 +1,7 @@
 /*
  * Every version added to content/promises since a git ref (default origin/main) must quote its source word for word,
- * with an archived copy. Reads the Wayback Machine copy first, then the live page; a PDF is read page by page.
+ * with an archived copy. A manifesto is read from its stored copy (content/manifestos, SHA-256 checked against
+ * content/parties.yaml); anything else from the Wayback Machine copy first, then the live page. A PDF is read page by page.
  * Every timeline event added since the ref that quotes its evidence (text in curly quotes) is checked the same way:
  * against the decision's text in data/build/decisions.json when its evidence is a council decision we hold, otherwise
  * against its archived copy (`archive_url`), which it must have.
@@ -16,6 +17,7 @@ import { parse } from "yaml";
 import { Party, PromiseCard } from "./content";
 import { addedEvents, addedVersions, checkQuote, quotedPassages, waybackRaw } from "./promise-quotes";
 import { readSource } from "./source-text";
+import { readStoredManifesto } from "./stored-manifesto";
 
 const root = join(import.meta.dirname, "..", "..", "..");
 const ref = process.argv[2] ?? "origin/main";
@@ -36,6 +38,7 @@ const after = readdirSync(dir)
 // A manifesto pledge is archived once, with its manifesto (content/parties.yaml), not on every card.
 const parties = Party.array().parse((parse(readFileSync(join(root, "content", "parties.yaml"), "utf8")) as { parties: unknown }).parties);
 const manifestoArchive = new Map(parties.flatMap((p) => (p.manifesto.archive_url ? [[p.manifesto.url, p.manifesto.archive_url] as const] : [])));
+const manifestoParty = new Map(parties.map((p) => [p.manifesto.url, p] as const));
 
 const added = addedVersions(before, after);
 const events = addedEvents(before, after).filter((e) => quotedPassages(e.event.text).length);
@@ -54,6 +57,9 @@ for (const d of decisionsFile.decisions ?? []) decisionText.set(d.url, [decision
 const sources = new Map<string, ReturnType<typeof readSource>>();
 const readOnce = (url: string) => sources.get(url) ?? sources.set(url, readSource(url)).get(url)!;
 
+const storedCopies = new Map<string, ReturnType<typeof readStoredManifesto>>();
+const storedOnce = (party: Party) => storedCopies.get(party.id) ?? storedCopies.set(party.id, readStoredManifesto(root, party)).get(party.id)!;
+
 const cell = (s: string) => s.replace(/\|/g, "\\|").replace(/\s+/g, " ");
 const rows: string[] = [];
 let failed = 0;
@@ -62,7 +68,13 @@ for (const v of added) {
   const { text, source_url, page } = v.version;
   const archive_url = v.version.archive_url ?? manifestoArchive.get(source_url);
   let verdict = archive_url ? "" : "**No**: no archived copy (archive_url)";
-  if (archive_url) {
+  const party = manifestoParty.get(source_url);
+  const stored = archive_url && party ? await storedOnce(party) : null;
+  if (stored) {
+    // The stored copy is the recorded file or an error: its answer is final, whatever the network would say.
+    const r = "pages" in stored ? checkQuote(text, stored.pages, page) : ({ ok: false, why: "error" in stored ? stored.error : "the copy is a picture" } as const);
+    verdict = r.ok ? `Yes, ${r.where} of the stored copy` : `**No**: stored copy, ${cell(r.why)}`;
+  } else if (archive_url) {
     for (const url of [waybackRaw(archive_url), source_url]) {
       const got = await readOnce(url);
       const used = url === source_url ? "live page" : "archived copy";

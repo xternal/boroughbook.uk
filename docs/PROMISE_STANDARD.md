@@ -57,7 +57,7 @@ The same rule for every party, so nobody chooses the easy pledges for one side a
 * **Manifestos:** each party's own headline pledges, as the party marks them. For May 2026 that is the eight pledges on page 2 of Labour's manifesto and the nine "Key commitment" boxes in the Conservative manifesto. Other manifesto pledges get cards when an editor has capacity, taking each manifesto in page order.
 * **Who is the administration** comes from seats in the council's own records (more than half the seats), never from a party name. With no overall control, every party's pledges are opposition pledges.
 * **Starting status:** the administration's pledges start at "promised" and move up only on evidence from council papers. Opposition pledges are "opposition pledge" (`not_in_power`).
-* **Quotes** are copied exactly as printed, typos included, with the PDF page. The manifesto is archived (Wayback Machine) and its SHA-256 recorded in `content/parties.yaml`.
+* **Quotes** are copied exactly as printed, typos included, with the PDF page. The manifesto is archived (Wayback Machine) and its SHA-256 recorded in `content/parties.yaml`. A copy is stored in `content/manifestos/<party id>.pdf`, so the quote check does not depend on sites that refuse GitHub; it is used only while its SHA-256 matches.
 * **Order on the site:** newest first, then by id. No party is listed first by design.
 * **Editor check:** cards drafted by the build carry `editor_check_required: true` and show "Awaiting editor check" until the editor has read each quote against the page, after the AI Journalist's check, and applied the 7-day unscoreable rule (§2). Then the flag is set to `false`, and the card reads "Checked by the AI Journalist and approved by Pavel Guzhikov".
 
